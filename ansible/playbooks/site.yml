@@ -6,24 +6,24 @@
   become: false
 
   vars:
-    app_name: "my-app"
-    env: "dev"
+    app_name: my-app
+    env: dev
 
   pre_tasks:
     - name: Show target host info
       ansible.builtin.debug:
-        msg: "Running on {{ inventory_hostname }} ({{ ansible_os_family }})"
+        msg: Running on {{ inventory_hostname }} ({{ ansible_os_family }})
 
   tasks:
     - name: Ensure workspace directory exists
       ansible.builtin.file:
-        path: "/tmp/{{ app_name }}"
+        path: /tmp/{{ app_name }}
         state: directory
         mode: "0755"
 
     - name: Create sample config file
       ansible.builtin.copy:
-        dest: "/tmp/{{ app_name }}/config.yml"
+        dest: /tmp/{{ app_name }}/config.yml
         content: |
           app: {{ app_name }}
           env: {{ env }}
@@ -33,4 +33,4 @@
   post_tasks:
     - name: Playbook complete
       ansible.builtin.debug:
-        msg: "✅ Playbook finished successfully for env={{ env }}"
+        msg: ✅ Playbook finished successfully for env={{ env }}

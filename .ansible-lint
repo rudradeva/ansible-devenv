@@ -9,6 +9,6 @@ warn_list:
   - yaml[line-length]
 
 skip_list:
-  - no-changed-when  # relax for local dev tasks
+  - no-changed-when # relax for local dev tasks
 
 use_default_rules: true
